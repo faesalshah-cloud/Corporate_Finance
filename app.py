@@ -14,7 +14,8 @@ if name=='monte_carlo':
     counts,edges=np.histogram(d.npv,bins=30)
     st.metric('Probability of negative NPV',f'{(d.npv<0).mean():.1%}')
     st.metric('5th percentile NPV',f'{d.npv.quantile(.05):.2f}')
-    st.bar_chart(dict(NPV_frequency=counts))
+    import pandas as pd
+    st.bar_chart(pd.DataFrame({'NPV_frequency':counts},index=(edges[:-1]+edges[1:])/2))
 else:
     st.dataframe(d,hide_index=True)
     cols=list(d.select_dtypes('number').columns)
