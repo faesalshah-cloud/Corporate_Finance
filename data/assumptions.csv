@@ -1,0 +1,4 @@
+scenario,acquirer_income,acquirer_shares,target_income,target_price,target_book,synergy,interest,tax,debt_fraction,ebitda,growth,entry_multiple,exit_multiple,wacc,terminal_growth,fcf,capex,debt,refi_rate,old_rate,assets,working_capital,retained_earnings,ebit,equity_market,liabilities,sales
+downside,120,60,18,300,150,4,.12,.25,.6,40,.02,8,7,.14,.03,25,120,200,.11,.13,500,20,30,35,180,320,450
+base,120,60,24,300,150,10,.10,.25,.6,50,.08,8,8,.12,.04,35,120,200,.09,.13,500,50,60,50,250,300,550
+upside,120,60,30,300,150,16,.09,.25,.6,60,.12,8,9,.10,.04,45,120,200,.08,.13,500,80,90,65,350,250,650
