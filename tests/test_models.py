@@ -12,6 +12,18 @@ class TestModels(unittest.TestCase):
         d=self.r['lbo']
         self.assertTrue((d.debt>=0).all())
         self.assertEqual(d.irr.notna().sum(),3)
+    def test_lbo_debt_schedule_math(self):
+        import pandas as pd
+        from run import ROOT
+        assumptions = pd.read_csv(ROOT / 'data/assumptions.csv').set_index('scenario')
+        debt = self.r['lbo']
+        for scenario, a in assumptions.iterrows():
+            rows = debt[debt.scenario == scenario].sort_values('year')
+            opening_debt = a.ebitda * a.entry_multiple * a.debt_fraction
+            self.assertAlmostEqual(rows.iloc[0].interest, opening_debt * a.interest)
+            self.assertTrue((rows.debt.diff().dropna() <= 1e-9).all())
+            self.assertTrue((rows.repayment >= 0).all())
+            self.assertTrue((rows.repayment <= rows.interest.add(rows.ebitda * .55) + 1e-9).all())
     def test_allocation(self): self.assertTrue((self.r['allocation'].cost<=120).all())
     def test_monte(self):
         self.assertEqual(len(self.r['monte_carlo']),30000)
