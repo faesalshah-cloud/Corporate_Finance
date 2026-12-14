@@ -23,7 +23,7 @@ class TestModels(unittest.TestCase):
             self.assertAlmostEqual(rows.iloc[0].interest, opening_debt * a.interest)
             self.assertTrue((rows.debt.diff().dropna() <= 1e-9).all())
             self.assertTrue((rows.repayment >= 0).all())
-            self.assertTrue((rows.repayment <= rows.interest.add(rows.ebitda * .55) + 1e-9).all())
+            self.assertTrue((rows.repayment <= rows.ebitda * .55 + 1e-9).all())
     def test_allocation(self): self.assertTrue((self.r['allocation'].cost<=120).all())
     def test_monte(self):
         self.assertEqual(len(self.r['monte_carlo']),30000)
